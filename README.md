@@ -256,6 +256,30 @@ editReq := &kieai.NanoBananaEditRequest{
 
 resp, err := client.EditNanoBananaImage(editReq)
 
+// Real-world example: Transform photos into character figures
+characterEditReq := &kieai.NanoBananaEditRequest{
+    Prompt: "turn this photo into a character figure. Behind it, place a box with the character's image printed on it, and a computer showing the Blender modeling process on its screen. In front of the box, add a round plastic base with the character figure standing on it. set the scene indoors if possible",
+    ImageURLs: []string{
+        "https://file.aiquickdraw.com/custom-page/akr/section-images/1756223420389w8xa2jfe.png",
+        "https://tempfile.aiquickdraw.com/kieai/file/kie-ai/1758223657108zkokiusj.png",
+    },
+    OutputFormat: kieai.FormatPNG,
+    ImageSize:    kieai.NanoBananaSizeAuto,
+}
+
+resp, err := client.EditNanoBananaImage(characterEditReq)
+
+// JSON format example (as used in API calls):
+// {
+//   "prompt": "turn this photo into a character figure. Behind it, place a box with the character's image printed on it, and a computer showing the Blender modeling process on its screen. In front of the box, add a round plastic base with the character figure standing on it. set the scene indoors if possible",
+//   "image_urls": [
+//     "https://file.aiquickdraw.com/custom-page/akr/section-images/1756223420389w8xa2jfe.png",
+//     "https://tempfile.aiquickdraw.com/kieai/file/kie-ai/1758223657108zkokiusj.png"
+//   ],
+//   "output_format": "png",
+//   "image_size": "auto"
+// }
+
 // Upscale image with face enhancement
 upscaleReq := &kieai.NanoBananaUpscaleRequest{
     Image:       "base64_encoded_image",  // Base64 or file path
@@ -288,6 +312,21 @@ details, err := client.GetNanoBananaImageDetails(imageID)
 - Advanced upscaling with face enhancement
 - Support for multiple aspect ratios
 - High-quality output formats
+
+**Advanced Image Editing Capabilities:**
+Nano Banana excels at complex image transformations using natural language. You can:
+- Transform photos into character figures with detailed scenes
+- Add contextual elements (boxes, computers, bases, etc.)
+- Modify environments and settings
+- Combine multiple input images
+- Create detailed 3D-like scenes from 2D photos
+
+**Example Use Cases:**
+- Product photography enhancement
+- Character design and modeling
+- Scene composition and storytelling
+- Artistic style transfers
+- Professional photo editing
 
 ### File Management
 

@@ -149,6 +149,26 @@ func main() {
 		fmt.Printf("Status: %s\n", nanoBananaEditResp.Status)
 	}
 
+	// Example 7b: Real-world Nano Banana image editing example
+	fmt.Println("\n=== Real-world Nano Banana Image Editing Example ===")
+	realWorldEditReq := &kieai.NanoBananaEditRequest{
+		Prompt: "turn this photo into a character figure. Behind it, place a box with the character's image printed on it, and a computer showing the Blender modeling process on its screen. In front of the box, add a round plastic base with the character figure standing on it. set the scene indoors if possible",
+		ImageURLs: []string{
+			"https://file.aiquickdraw.com/custom-page/akr/section-images/1756223420389w8xa2jfe.png",
+			"https://tempfile.aiquickdraw.com/kieai/file/kie-ai/1758223657108zkokiusj.png",
+		},
+		OutputFormat: kieai.FormatPNG,
+		ImageSize:    kieai.NanoBananaSizeAuto,
+	}
+
+	realWorldEditResp, err := client.EditNanoBananaImage(realWorldEditReq)
+	if err != nil {
+		log.Printf("Error editing real-world Nano Banana image: %v", err)
+	} else {
+		fmt.Printf("Real-world Nano Banana image editing started! ID: %s\n", realWorldEditResp.ID)
+		fmt.Printf("Status: %s\n", realWorldEditResp.Status)
+	}
+
 	// Example 8: Upscale image using Nano Banana
 	fmt.Println("\n=== Nano Banana Image Upscaling Example ===")
 	nanoBananaUpscaleReq := &kieai.NanoBananaUpscaleRequest{
